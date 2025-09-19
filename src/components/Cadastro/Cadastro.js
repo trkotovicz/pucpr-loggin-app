@@ -1,7 +1,8 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
-import { db } from '../../firebase/firebase';
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import { db, auth } from '../../firebase/firebase';
+import { collection, getDocs, setDoc, doc } from "firebase/firestore";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 class Cadastro extends Component {
   constructor(props) {
@@ -17,15 +18,18 @@ class Cadastro extends Component {
 
   create = async () => {
     try {
-      await addDoc(collection(db, "users"), {
+      const userCredential = await createUserWithEmailAndPassword(auth, this.state.email, this.state.password);
+      const userUid = userCredential.user.uid;
+
+      await setDoc(doc(db, "users", userUid), {
         name: this.state.name,
         lastname: this.state.lastname,
-        email: this.state.email,
-        password: this.state.password
+        email: this.state.email
       });
+
       alert('Usuário criado com sucesso!');
     } catch (e) {
-      alert('Erro ao criar usuário: ', e);
+      alert('Erro ao criar usuário: ' + e.message);
     }
   }
 

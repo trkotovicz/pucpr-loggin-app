@@ -1,10 +1,10 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
+import { auth } from '../../firebase/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
-const VALID_EMAILS = ['eduardo.lino@pucpr.br', 'thais@email.com'];
-const VALID_PASSWORD = '123456';
 const SUCCESS_MESSAGE = 'Acessado com sucesso!';
-const ERROR_MESSAGE = 'Usuário ou senha incorretos!';
+const ERROR_MESSAGE = 'Falha na autenticação';
 
 class Login extends Component {
   constructor(props) {
@@ -16,18 +16,19 @@ class Login extends Component {
     };
   }
 
-  handleLogin = () => {
-    if (VALID_EMAILS.includes(this.state.email)
-      && this.state.password === VALID_PASSWORD) {
+  handleLogin = async () => {
+    try {
+      await signInWithEmailAndPassword(auth, this.state.email, this.state.password);
       this.setState({ message: SUCCESS_MESSAGE });
-    } else {
-      this.setState({ message: ERROR_MESSAGE });
+      this.props.navigate('/home');
+    } catch (error) {
+      this.setState({ message: `${ERROR_MESSAGE}: ${error.message}` });
     }
   };
 
   render() {
     return (
-      <div style={{ fontFamily: 'Arial, sans-serif' }}>
+      <div>
         <h2>Login</h2>
 
         <div>
