@@ -48,14 +48,18 @@ class Home extends Component {
       return <div>Error: {error}</div>;
     }
 
+    const formattedBirthDate = userData && userData.birthDate
+      ? new Date(userData.birthDate).toLocaleDateString('pt-BR') // Corrected formatting
+      : 'N/A';
+
     return (
       <div>
-        <h2>Página de usuário autenticado</h2>
+        <h2 style={{ marginBottom: '30px' }}>Página de usuário autenticado</h2>
         {userData ? (
           <div>
             <p>Bem-vindo, {userData.name} {userData.lastname}!</p>
             <p>Email: {userData.email}</p>
-            {/* Display other user data as needed */}
+            <p>Data de Nascimento: {formattedBirthDate}</p> {/* Display formatted birth date */}
           </div>
         ) : (
           <p>Nenhum dado de usuário encontrado.</p>

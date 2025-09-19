@@ -49,11 +49,13 @@ class Login extends Component {
           />
         </div>
 
-        <button
-          onClick={this.handleLogin}
-        >
-          Acessar
-        </button>
+        <div style={{ textAlign: 'center' }}> {/* Centering div */}
+          <button
+            onClick={this.handleLogin}
+          >
+            Acessar
+          </button>
+        </div>
         {this.state.message && <p>{this.state.message}</p>}
         <p>
           Não tem uma conta? <Link to="/cadastro">Cadastre-se</Link>

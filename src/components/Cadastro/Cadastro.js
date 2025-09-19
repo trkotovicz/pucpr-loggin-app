@@ -1,7 +1,7 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
 import { db, auth } from '../../firebase/firebase';
-import { collection, getDocs, setDoc, doc } from "firebase/firestore";
+import { setDoc, doc } from "firebase/firestore";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 
 class Cadastro extends Component {
@@ -12,6 +12,7 @@ class Cadastro extends Component {
       lastname: '',
       email: '',
       password: '',
+      birthDate: '',
       users: []
     };
   }
@@ -24,25 +25,13 @@ class Cadastro extends Component {
       await setDoc(doc(db, "users", userUid), {
         name: this.state.name,
         lastname: this.state.lastname,
-        email: this.state.email
+        email: this.state.email,
+        birthDate: this.state.birthDate
       });
 
       alert('Usuário criado com sucesso!');
     } catch (e) {
       alert('Erro ao criar usuário: ' + e.message);
-    }
-  }
-
-  showData = async () => {
-    try {
-      const querySnapshot = await getDocs(collection(db, "users"));
-      const users = [];
-      querySnapshot.forEach((doc) => {
-        users.push(doc.data());
-      });
-      this.setState({ users: users });
-    } catch (e) {
-      alert('Erro ao buscar usuários: ', e);
     }
   }
 
@@ -59,16 +48,11 @@ class Cadastro extends Component {
         <br />
         <input type='password' placeholder='Senha' onChange={e => this.setState({ password: e.target.value })} />
         <br />
-        <button onClick={this.create}>Criar</button>
-        <button onClick={this.showData}>Mostrar Dados</button>
-
-        {this.state.users.map((user, index) => (
-          <div key={index}>
-            <p>Nome: {user.name}</p>
-            <p>Sobrenome: {user.lastname}</p>
-            <p>Email: {user.email}</p>
-          </div>
-        ))}
+        <input type='date' placeholder='Data de Nascimento' onChange={e => this.setState({ birthDate: e.target.value })} />
+        <br />
+        <div style={{ textAlign: 'center' }}>
+          <button onClick={this.create}>Criar</button>
+        </div>
       </div>
     );
   }
